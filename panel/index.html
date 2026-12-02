@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Errante VIP — Panel Barbero</title>
-<script src="https://unpkg.com"></script>
+<script src="https://cloudflare.com"></script>
 <style>
 body{font-family:sans-serif;background:#0a0a0a;color:#fff;max-width:420px;margin:20px auto;padding:15px}
 .box{background:#161616;padding:18px;border-radius:14px;margin-bottom:18px;border:1px solid #2a2a2a}
@@ -53,6 +53,10 @@ function getPass(){
   return p||"";
 }
 function scan(){
+  if(typeof Html5Qrcode==="undefined"){
+    alert("La librería QR no cargó. Recarga la página con buena señal.");
+    return;
+  }
   const rd=document.getElementById("reader");
   rd.style.display="block";
   qr=new Html5Qrcode("reader");
@@ -61,6 +65,9 @@ function scan(){
     qr.stop();
     rd.style.display="none";
     corte(false);
+  }).catch(err=>{
+    rd.style.display="none";
+    alert("Chrome bloqueó la cámara: "+err);
   });
 }
 async function f(path,body,out){
