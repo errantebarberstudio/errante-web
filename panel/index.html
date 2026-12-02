@@ -12,7 +12,6 @@ input,button{width:100%;padding:13px;margin:7px 0;border-radius:8px;box-sizing:b
 input{border:1px solid #333;background:#000;color:#fff}
 button{border:none;font-weight:bold;background:#fff;color:#000;cursor:pointer}
 .sec{background:#262626;color:#fff;border:1px solid #444}
-.warn{background:#b45309;color:#fff}
 #reader{width:100%;border-radius:10px;overflow:hidden;margin:10px 0;display:none}
 .ok{color:#4ade80;margin-top:8px;word-break:break-all}
 </style>
@@ -24,18 +23,17 @@ if(!localStorage.getItem("eb_pass")){const p=prompt("Contraseña Panel Barbero:"
 <h2 style="text-align:center">💈 Errante Barber Studio</h2>
 
 <div class="box">
-<h3>1. Registrar o Ajustar Corte</h3>
+<h3>1. Registrar Corte</h3>
 <button onclick="scan()">📷 Escanear QR del Cliente</button>
 <div id="reader"></div>
 <input id="tc" type="tel" placeholder="O escribe teléfono a 10 dígitos">
 <button onclick="corte(false)">+ Sumar 1 Corte</button>
-<button class="warn" onclick="restarSello()">- Quitar 1 Sello (Error)</button>
 <button class="sec" onclick="corte(true)">🎁 Canjear 6.° Gratis (Reiniciar)</button>
 <div id="r2" class="ok"></div>
 </div>
 
 <div class="box">
-<h3>2. Nueva Tarjeta Manual</h3>
+<h3>2. Nueva Tarjeta</h3>
 <input id="nom" placeholder="Nombre del cliente">
 <input id="tel" type="tel" placeholder="Teléfono 10 dígitos">
 <button onclick="crear()">Generar Tarjeta</button>
@@ -85,7 +83,6 @@ async function f(path,body,out){
 }
 function crear(){f("/crear-tarjeta",{nombre:nom.value,telefono:tel.value},"r1");}
 function corte(reiniciar){f("/sumar-corte",{telefono:tc.value,reiniciar},"r2");}
-function restarSello(){if(confirm("¿Seguro que quieres quitar 1 sello a este cliente?"))f("/sumar-corte",{telefono:tc.value,restar:true},"r2");}
 </script>
 </body>
 </html>
