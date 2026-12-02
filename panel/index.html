@@ -12,7 +12,6 @@ input{border:1px solid #333;background:#000;color:#fff}
 button{border:none;font-weight:bold;background:#fff;color:#000;cursor:pointer}
 .sec{background:#262626;color:#fff;border:1px solid #444}
 .warn{background:#b45309;color:#fff}
-video{width:100%;height:260px;object-fit:cover;border-radius:10px;margin:10px 0;display:none;background:#000;border:2px solid #4ade80}
 .ok{color:#4ade80;margin-top:8px;word-break:break-all}
 </style>
 </head>
@@ -24,8 +23,8 @@ if(!localStorage.getItem("eb_pass")){const p=prompt("Contraseña Panel Barbero:"
 
 <div class="box">
 <h3>1. Registrar o Ajustar Corte</h3>
-<button id="btnScan" onclick="toggleScan()">📷 Escanear QR del Cliente</button>
-<video id="vid" playsinline muted></video>
+<input id="qrFile" type="file" accept="image/*" capture="environment" style="display:none" onchange="leerFotoQR(this)">
+<button onclick="document.getElementById('qrFile').click()">📷 Escanear QR (Abrir Cámara)</button>
 <input id="tc" type="tel" placeholder="O escribe teléfono a 10 dígitos">
 <button onclick="corte(false)">+ Sumar 1 Corte</button>
 <button class="warn" onclick="restarSello()">- Quitar 1 Sello</button>
@@ -49,47 +48,28 @@ if(!localStorage.getItem("eb_pass")){const p=prompt("Contraseña Panel Barbero:"
 
 <script>
 const API="https://errante-vip.cristiancastrog130."+"workers"+".dev/api";
-let stream=null, timer=null;
 
-function stopCam(){
-  if(timer){clearInterval(timer);timer=null;}
-  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
-  const v=document.getElementById("vid");
-  v.style.display="none";
-  document.getElementById("btnScan").innerText="📷 Escanear QR del Cliente";
-}
-
-async function toggleScan(){
-  if(stream){stopCam();return;}
-  if(!("BarcodeDetector" in window)){
-    alert("Tu navegador no soporta escáner nativo. Escribe los 10 dígitos del teléfono abajo.");
-    return;
-  }
+async function leerFotoQR(inp){
+  const file=inp.files[0];
+  if(!file)return;
+  const r2=document.getElementById("r2");
+  r2.innerText="Leyendo código QR...";
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"}}});
-    const v=document.getElementById("vid");
-    v.srcObject=stream;
-    v.style.display="block";
-    await v.play();
-    document.getElementById("btnScan").innerText="✖ Cerrar Cámara";
+    const bmp=await createImageBitmap(file);
     const detector=new BarcodeDetector({formats:["qr_code"]});
-    timer=setInterval(async()=>{
-      try{
-        const codes=await detector.detect(v);
-        if(codes.length>0){
-          const num=codes[0].rawValue.replace(/\D/g,"").slice(-10);
-          if(num.length===10){
-            tc.value=num;
-            stopCam();
-            alert("Cliente detectado: "+num);
-          }
-        }
-      }catch(e){}
-    },300);
-  }catch(err){
-    stopCam();
-    alert("Activa el permiso de Cámara en el ícono de ajustes junto a la dirección web arriba en Chrome.");
+    const codes=await detector.detect(bmp);
+    if(codes.length>0){
+      const num=codes[0].rawValue.replace(/\D/g,"").slice(-10);
+      tc.value=num;
+      r2.innerText="Cliente detectado: "+num;
+      corte(false);
+    }else{
+      r2.innerText="No se detectó el QR. Acerca un poco más la cámara o escribe el teléfono.";
+    }
+  }catch(e){
+    r2.innerText="No se pudo leer la foto. Escribe los 10 dígitos abajo.";
   }
+  inp.value="";
 }
 
 async function f(path,body,out){
