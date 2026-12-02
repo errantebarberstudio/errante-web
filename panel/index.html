@@ -63,7 +63,7 @@ async function toggleScan(){
     return;
   }
   if(typeof Html5Qrcode==="undefined"){
-    alert("Cargando escáner, intenta tocar el botón de nuevo en 2 segundos.");
+    alert("Cargando escáner, toca el botón de nuevo en 2 segundos.");
     return;
   }
   rd.style.display="block";
@@ -87,7 +87,7 @@ async function toggleScan(){
     rd.style.display="none";
     btn.innerText="📷 Escanear QR del Cliente";
     scanning=false;
-    alert("No se pudo abrir la cámara. Toca el candado/ajustes junto a la dirección web arriba en Chrome y activa el permiso de Cámara.");
+    alert("Error de cámara: "+err);
   }
 }
 
