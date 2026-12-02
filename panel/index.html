@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Panel Barbero — Errante Barber Studio</title>
+<title>Errante VIP — Panel Barbero</title>
+<script src="https://unpkg.com"></script>
 <style>
 body{font-family:sans-serif;background:#0a0a0a;color:#fff;max-width:420px;margin:20px auto;padding:15px}
 .box{background:#161616;padding:18px;border-radius:14px;margin-bottom:18px;border:1px solid #2a2a2a}
@@ -12,19 +13,17 @@ input{border:1px solid #333;background:#000;color:#fff}
 button{border:none;font-weight:bold;background:#fff;color:#000;cursor:pointer}
 .sec{background:#262626;color:#fff;border:1px solid #444}
 .warn{background:#b45309;color:#fff}
+#reader{width:100%;border-radius:10px;overflow:hidden;margin:10px 0;display:none}
 .ok{color:#4ade80;margin-top:8px;word-break:break-all}
 </style>
 </head>
 <body>
-<script>
-if(!localStorage.getItem("eb_pass")){const p=prompt("Contraseña Panel Barbero:");if(p)localStorage.setItem("eb_pass",p);}
-</script>
 <h2 style="text-align:center">💈 Errante Barber Studio</h2>
 
 <div class="box">
-<h3>1. Registrar o Ajustar Corte</h3>
-<input id="qrFile" type="file" accept="image/*" capture="environment" style="display:none" onchange="leerFotoQR(this)">
-<button onclick="document.getElementById('qrFile').click()">📷 Escanear QR (Abrir Cámara)</button>
+<h3>1. Registrar Corte</h3>
+<button onclick="scan()">📷 Escanear QR del Cliente</button>
+<div id="reader"></div>
 <input id="tc" type="tel" placeholder="O escribe teléfono a 10 dígitos">
 <button onclick="corte(false)">+ Sumar 1 Corte</button>
 <button class="warn" onclick="restarSello()">- Quitar 1 Sello</button>
@@ -33,7 +32,7 @@ if(!localStorage.getItem("eb_pass")){const p=prompt("Contraseña Panel Barbero:"
 </div>
 
 <div class="box">
-<h3>2. Nueva Tarjeta Manual</h3>
+<h3>2. Nueva Tarjeta</h3>
 <input id="nom" placeholder="Nombre del cliente">
 <input id="tel" type="tel" placeholder="Teléfono 10 dígitos">
 <button onclick="crear()">Generar Tarjeta</button>
@@ -41,37 +40,29 @@ if(!localStorage.getItem("eb_pass")){const p=prompt("Contraseña Panel Barbero:"
 </div>
 
 <div class="box">
-<h3>3. Configuración</h3>
-<button class="sec" onclick="f('/crear-clase',{},'r0')">Crear / Actualizar Molde</button>
+<button class="sec" onclick="f('/crear-clase',{},'r0')">Crear Molde (Clase)</button>
 <div id="r0" class="ok"></div>
 </div>
 
 <script>
 const API="https://errante-vip.cristiancastrog130."+"workers"+".dev/api";
-
-async function leerFotoQR(inp){
-  const file=inp.files[0];
-  if(!file)return;
-  const r2=document.getElementById("r2");
-  r2.innerText="Leyendo código QR...";
-  try{
-    const bmp=await createImageBitmap(file);
-    const detector=new BarcodeDetector({formats:["qr_code"]});
-    const codes=await detector.detect(bmp);
-    if(codes.length>0){
-      const num=codes[0].rawValue.replace(/\D/g,"").slice(-10);
-      tc.value=num;
-      r2.innerText="Cliente detectado: "+num;
-      corte(false);
-    }else{
-      r2.innerText="No se detectó el QR. Acerca un poco más la cámara o escribe el teléfono.";
-    }
-  }catch(e){
-    r2.innerText="No se pudo leer la foto. Escribe los 10 dígitos abajo.";
-  }
-  inp.value="";
+let qr;
+function getPass(){
+  let p=localStorage.getItem("eb_pass");
+  if(!p){p=prompt("Contraseña Panel Barbero:");if(p)localStorage.setItem("eb_pass",p);}
+  return p||"";
 }
-
+function scan(){
+  const rd=document.getElementById("reader");
+  rd.style.display="block";
+  qr=new Html5Qrcode("reader");
+  qr.start({facingMode:"environment"},{fps:10,qrbox:220},txt=>{
+    tc.value=txt.replace(/\D/g,"").slice(-10);
+    qr.stop();
+    rd.style.display="none";
+    corte(false);
+  });
+}
 async function f(path,body,out){
   const el=document.getElementById(out);
   el.innerText="Procesando...";
@@ -80,13 +71,13 @@ async function f(path,body,out){
       method:"POST",
       headers:{
         "Content-Type":"application/json",
-        "Authorization":"Basic "+btoa("admin:"+(localStorage.getItem("eb_pass")||""))
+        "Authorization":"Basic "+btoa("admin:"+getPass())
       },
       body:JSON.stringify(body)
     });
     if(res.status===401){
       localStorage.removeItem("eb_pass");
-      el.innerText="Contraseña incorrecta. Recarga la página.";
+      el.innerText="Contraseña incorrecta. Intenta de nuevo.";
       return;
     }
     const d=await res.json();
@@ -101,7 +92,7 @@ async function f(path,body,out){
 }
 function crear(){f("/crear-tarjeta",{nombre:nom.value,telefono:tel.value},"r1");}
 function corte(reiniciar){f("/sumar-corte",{telefono:tc.value,reiniciar},"r2");}
-function restarSello(){if(confirm("¿Seguro que quieres quitar 1 sello a este cliente?"))f("/sumar-corte",{telefono:tc.value,restar:true},"r2");}
+function restarSello(){if(confirm("¿Seguro que quieres quitar 1 sello?"))f("/sumar-corte",{telefono:tc.value,restar:true},"r2");}
 </script>
 </body>
 </html>
