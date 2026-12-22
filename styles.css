@@ -1,5 +1,5 @@
 :root {
-  --bg-main: #F7F5F0;
+  --bg-main: #F8F8FA;
   --bg-alt: #EFECE6;
   --text-main: #1C1B19;
   --text-muted: #6B665F;
@@ -24,7 +24,7 @@ body {
 
 .navbar {
   position: sticky; top: 0;
-  background-color: rgba(247, 245, 240, 0.92);
+  background-color: rgba(248, 248, 250, 0.92);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-color);
   z-index: 100;
@@ -134,7 +134,7 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); }
 #pdf-canvas { width: 100%; height: auto; display: block; }
 .pdf-nav {
   position: absolute; top: 50%; transform: translateY(-50%);
-  background: rgba(247, 245, 240, 0.88); color: var(--text-main);
+  background: rgba(248, 248, 250, 0.88); color: var(--text-main);
   border: 1px solid var(--border-color); width: 42px; height: 42px;
   font-size: 1.1rem; cursor: pointer; z-index: 10; transition: all 0.2s;
 }
