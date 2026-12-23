@@ -6,8 +6,8 @@
   <title>Errante Barber Studio — Supremacía en los detalles</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=110" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=112" />
 </head>
 <body>
   <header class="navbar">
@@ -227,9 +227,6 @@
   </section>
 
 
-  <section class="errante-gigante" aria-hidden="true">
-    <div class="errante-gigante-texto">ERRANTE</div>
-  </section>
   <footer class="footer border-top">
     <div class="container footer-inner">
       <div>
@@ -281,23 +278,5 @@
 </dialog>
 
 
-  <script>
-    (function () {
-      var seccion = document.querySelector('.errante-gigante');
-      var texto = document.querySelector('.errante-gigante-texto');
-      if (!seccion || !texto) return;
-      function actualizar() {
-        var r = seccion.getBoundingClientRect();
-        var vh = window.innerHeight || 1;
-        var progreso = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.9)));
-        var estira = 1 + progreso * 2.2;
-        texto.style.transform = 'scaleY(' + estira.toFixed(3) + ')';
-        seccion.style.paddingBottom = (8 + progreso * texto.offsetHeight * 2.2) + 'px';
-      }
-      window.addEventListener('scroll', actualizar, { passive: true });
-      window.addEventListener('resize', actualizar);
-      actualizar();
-    })();
-  </script>
 </body>
 </html>
