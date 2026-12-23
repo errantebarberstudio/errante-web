@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=107" />
+  <link rel="stylesheet" href="styles.css?v=109" />
 </head>
 <body>
   <header class="navbar">
@@ -242,6 +242,10 @@
     </div>
     <div style="text-align:center;padding-bottom:28px;"><button type="button" id="open-privacy" class="privacy-link" style="position:relative;z-index:50;padding:10px;" onclick="avisoDlg.showModal()">Aviso de Privacidad</button></div>
 </footer>
+  <section class="errante-gigante" aria-hidden="true">
+    <div class="errante-gigante-texto">ERRANTE</div>
+  </section>
+
 <script src="catalogo.js?v=109"></script>
 <script src="lang.js"></script>
 <div class="drawer-backdrop" id="privacyBackdrop"></div>
@@ -274,5 +278,22 @@
     <strong>Errante Barber Studio</strong>, con domicilio en Av. 5 de Mayo #71-B, Col. Centro, Acapulco de Juárez, Guerrero, utiliza los datos de contacto proporcionados voluntariamente vía WhatsApp o registro en nuestra Tarjeta de Lealtad Digital únicamente para agendar citas, brindar atención personalizada y administrar los beneficios de nuestro programa de clientes frecuentes. No utilizamos cookies de rastreo ni compartimos tu información con terceros.
   </p>
 </dialog>
+
+  <script>
+    (function () {
+      var texto = document.querySelector('.errante-gigante-texto');
+      if (!texto) return;
+      function actualizar() {
+        var r = texto.getBoundingClientRect();
+        var vh = window.innerHeight || 1;
+        var progreso = Math.min(1, Math.max(0, (vh - r.top) / vh));
+        var estira = 1 + progreso * 1.6;
+        texto.style.transform = 'scaleY(' + estira.toFixed(3) + ')';
+      }
+      window.addEventListener('scroll', actualizar, { passive: true });
+      window.addEventListener('resize', actualizar);
+      actualizar();
+    })();
+  </script>
 </body>
 </html>
