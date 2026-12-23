@@ -6,7 +6,7 @@
   --border-color: #DCD6CC;
   --accent: #1C1B19;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-sans: 'Archivo', -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -84,7 +84,7 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); }
 .menu-info h3 { font-size: 1.5rem; margin-bottom: 4px; }
 .menu-info p { color: var(--text-muted); font-size: 0.92rem; }
 .menu-action { display: flex; align-items: center; gap: 28px; flex-shrink: 0; }
-.price { font-family: var(--font-serif); font-size: 1.5rem; }
+.price { font-family: 'IBM Plex Mono', monospace; font-size: 1.5rem; }
 
 .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .catalog-img {
