@@ -5,7 +5,7 @@
   --text-muted: #6B665F;
   --border-color: #DCD6CC;
   --accent: #1C1B19;
-  --font-serif: 'Archivo', sans-serif;
+  --font-serif: 'Archivo Black', Archivo, sans-serif;
   --font-sans: 'Archivo', -apple-system, sans-serif;
 }
 
@@ -45,7 +45,7 @@ body {
   display: block; font-size: 0.72rem; letter-spacing: 0.18em;
   text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px;
 }
-h1, h2, h3 { font-family: var(--font-serif); font-weight: 800; line-height: 1.15; }
+h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.15; }
 h1 { font-size: clamp(2.8rem, 5vw, 4.2rem); margin-bottom: 20px; }
 h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); }
 
