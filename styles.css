@@ -5,8 +5,8 @@
   --text-muted: #6B665F;
   --border-color: #DCD6CC;
   --accent: #1C1B19;
-  --font-serif: 'Archivo Black', Archivo, sans-serif;
-  --font-sans: 'Archivo', -apple-system, sans-serif;
+  --font-serif: 'Roboto Mono', monospace;
+  --font-sans: 'Roboto Mono', monospace;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -84,7 +84,7 @@ h2 { font-size: clamp(2rem, 3.5vw, 2.8rem); }
 .menu-info h3 { font-size: 1.5rem; margin-bottom: 4px; }
 .menu-info p { color: var(--text-muted); font-size: 0.92rem; }
 .menu-action { display: flex; align-items: center; gap: 28px; flex-shrink: 0; }
-.price { font-family: 'IBM Plex Mono', monospace; font-size: 1.5rem; }
+.price { font-family: 'Roboto Mono', monospace; font-size: 1.5rem; }
 
 .catalog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
 .catalog-img {
@@ -667,3 +667,17 @@ footer { position: relative; z-index: 30; background-color: var(--bg-main); }
 #privacy-backdrop { z-index: 9998 !important; }
 #privacy-modal { z-index: 9999 !important; }
 
+
+/* Aviso de fin de año 2026 */
+.holiday-strip {
+  background: #111111;
+  color: #FFFFFF;
+  text-align: center;
+  font-family: 'Archivo', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  line-height: 1.6;
+}
