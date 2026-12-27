@@ -681,3 +681,10 @@ footer { position: relative; z-index: 30; background-color: var(--bg-main); }
   padding: 10px 16px;
   line-height: 1.6;
 }
+
+/* Título principal en Gloock */
+.titulo-gloock {
+  font-family: 'Gloock', serif;
+  font-weight: 400;
+  text-transform: uppercase;
+}
