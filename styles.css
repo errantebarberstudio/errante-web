@@ -704,3 +704,12 @@ footer { position: relative; z-index: 30; background-color: var(--bg-main); }
   z-index: 1;
   background-color: var(--bg-main);
 }
+
+/* En computadora la foto principal va ancha, no 3:4 */
+@media (min-width: 769px) {
+  .hero-estatico {
+    aspect-ratio: auto;
+    height: calc(100svh - 88px);
+    min-height: 520px;
+  }
+}
