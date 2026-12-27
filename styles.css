@@ -693,8 +693,9 @@ footer { position: relative; z-index: 30; background-color: var(--bg-main); }
 .hero-estatico {
   position: sticky;
   top: 0;
-  height: 100svh;
-  min-height: 520px;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  min-height: 0;
   z-index: 0;
 }
 .hero-estatico ~ section,
