@@ -688,3 +688,18 @@ footer { position: relative; z-index: 30; background-color: var(--bg-main); }
   font-weight: 400;
   text-transform: uppercase;
 }
+
+/* Foto principal estática: el contenido se sobrepone al bajar */
+.hero-estatico {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 520px;
+  z-index: 0;
+}
+.hero-estatico ~ section,
+.hero-estatico ~ footer {
+  position: relative;
+  z-index: 1;
+  background-color: var(--bg-main);
+}
